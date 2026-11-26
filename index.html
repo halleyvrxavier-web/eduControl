@@ -336,8 +336,6 @@ font-size: 22px;
 <p>Bem-vindo! Gerencie os alunos e acompanhe suas notas.</p>
 </section>
 
-<!-- INDICADORES -->
-
 <section class="cards">
 
 <div class="card">
@@ -361,8 +359,6 @@ font-size: 22px;
 </div>
 
 </section>
-
-<!-- CADASTRO -->
 
 <section class="painel">
 
@@ -428,8 +424,6 @@ Cancelar edição
 
 </section>
 
-<!-- DESEMPENHO -->
-
 <section class="painel">
 
 <h3>Desempenho da turma</h3>
@@ -454,8 +448,6 @@ Reprovados
 </div>
 
 </section>
-
-<!-- LISTA DE ALUNOS -->
 
 <section class="painel">
 
@@ -507,8 +499,6 @@ EduControl © 2026 - Sistema de Gestão Escolar
 
 <script>
 
-// CARREGAR DADOS SALVOS
-
 let alunos = [];
 
 try {
@@ -521,8 +511,6 @@ alunos = [];
 
 let indiceEdicao = null;
 
-// ELEMENTOS DO SITE
-
 const formulario = document.getElementById("formulario");
 
 const lista = document.getElementById("lista");
@@ -533,16 +521,12 @@ const pesquisa = document.getElementById("pesquisa");
 
 const filtro = document.getElementById("filtro");
 
-// SALVAR DADOS
-
 function salvarDados() {
 localStorage.setItem(
 "eduControlAlunos",
 JSON.stringify(alunos)
 );
 }
-
-// CADASTRAR E EDITAR
 
 formulario.addEventListener("submit", function(event) {
 
@@ -614,14 +598,10 @@ atualizarSistema();
 
 });
 
-// MENSAGENS
-
 function mostrarMensagem(texto, cor) {
 mensagem.textContent = texto;
 mensagem.style.color = cor;
 }
-
-// ATUALIZAR SISTEMA
 
 function atualizarSistema() {
 
@@ -632,8 +612,6 @@ atualizarLista();
 atualizarGrafico();
 
 }
-
-// INDICADORES
 
 function atualizarIndicadores() {
 
@@ -661,8 +639,6 @@ document.getElementById("reprovados").textContent = reprovados;
 document.getElementById("mediaTurma").textContent =
 media.toFixed(2).replace(".", ",");
 }
-
-// LISTA DE ALUNOS
 
 function atualizarLista() {
 
@@ -768,8 +744,6 @@ lista.appendChild(linha);
 
 }
 
-// EDITAR ALUNO
-
 function editarAluno(indice) {
 
 let aluno = alunos[indice];
@@ -798,8 +772,6 @@ document.getElementById("nome").focus();
 
 }
 
-// CANCELAR EDIÇÃO
-
 function cancelarEdicao() {
 
 indiceEdicao = null;
@@ -815,8 +787,6 @@ document.getElementById("botaoSalvar").textContent =
 document.getElementById("botaoCancelar").hidden = true;
 
 }
-
-// EXCLUIR ALUNO
 
 function excluirAluno(indice) {
 
@@ -839,8 +809,6 @@ atualizarSistema();
 mostrarMensagem("Aluno excluído com sucesso!", "green");
 
 }
-
-// GRÁFICO DE DESEMPENHO
 
 function atualizarGrafico() {
 
@@ -866,13 +834,9 @@ porcentagemReprovados + "%";
 
 }
 
-// PESQUISA E FILTRO
-
 pesquisa.addEventListener("input", atualizarLista);
 
 filtro.addEventListener("change", atualizarLista);
-
-// INICIALIZAÇÃO
 
 atualizarSistema();
 
