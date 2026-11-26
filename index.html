@@ -1,167 +1,882 @@
 <!DOCTYPE html>
-
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduControl | Gestão Escolar</title>
 
-    <meta charset="UTF-8">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
 
-    <title>Controle de Notas</title>
+body {
+font-family: Arial, sans-serif;
+background: #f1f5f9;
+color: #1e293b;
+}
 
-    <style>
+header {
+background: #172554;
+color: white;
+padding: 24px 5%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 10px;
+}
 
-        body {
+.logo {
+font-size: 26px;
+font-weight: bold;
+}
 
-            font-family: Arial;
+.logo span {
+color: #60a5fa;
+}
 
-            background: #f0f2f5;
+header p {
+color: #cbd5e1;
+font-size: 13px;
+margin-top: 5px;
+}
 
-            text-align: center;
+main {
+max-width: 1200px;
+margin: 35px auto;
+padding: 0 20px;
+}
 
-            padding: 30px;
+.boas-vindas {
+margin-bottom: 25px;
+}
 
-        }
+.boas-vindas h2 {
+font-size: 26px;
+margin-bottom: 7px;
+}
 
-        .container {
+.boas-vindas p {
+color: #64748b;
+}
 
-            background: white;
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+gap: 18px;
+margin-bottom: 25px;
+}
 
-            padding: 25px;
+.card {
+background: white;
+padding: 22px;
+border-radius: 12px;
+box-shadow: 0 3px 12px #00000008;
+border-left: 4px solid #2563eb;
+}
 
-            max-width: 350px;
+.card:nth-child(2) {
+border-color: #16a34a;
+}
 
-            margin: auto;
+.card:nth-child(3) {
+border-color: #dc2626;
+}
 
-            border-radius: 10px;
+.card:nth-child(4) {
+border-color: #9333ea;
+}
 
-        }
+.card p {
+color: #64748b;
+font-size: 14px;
+}
 
-        input {
+.card h2 {
+font-size: 30px;
+margin-top: 12px;
+}
 
-            width: 90%;
+.painel {
+background: white;
+padding: 25px;
+border-radius: 12px;
+margin-bottom: 25px;
+box-shadow: 0 3px 12px #00000008;
+}
 
-            padding: 10px;
+.painel h3 {
+margin-bottom: 20px;
+}
 
-            margin: 8px;
+.formulario {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 15px;
+}
 
-            box-sizing: border-box;
+.campo {
+display: flex;
+flex-direction: column;
+gap: 7px;
+}
 
-        }
+.campo label {
+font-weight: bold;
+font-size: 14px;
+}
 
-        button {
+input, select {
+padding: 12px;
+border: 1px solid #cbd5e1;
+border-radius: 7px;
+width: 100%;
+font-size: 14px;
+background: white;
+}
 
-            background: blue;
+input:focus, select:focus {
+outline: 2px solid #93c5fd;
+border-color: #2563eb;
+}
 
-            color: white;
+.botoes {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+margin-top: 20px;
+}
 
-            padding: 12px;
+button {
+padding: 11px 17px;
+border: none;
+border-radius: 7px;
+cursor: pointer;
+font-weight: bold;
+}
 
-            border: none;
+.adicionar {
+background: #2563eb;
+color: white;
+}
 
-            cursor: pointer;
+.adicionar:hover {
+background: #1d4ed8;
+}
 
-            border-radius: 5px;
+.cancelar {
+background: #e2e8f0;
+color: #334155;
+}
 
-        }
+.ferramentas {
+display: flex;
+gap: 12px;
+margin-bottom: 18px;
+flex-wrap: wrap;
+}
 
-        #resultado {
+.ferramentas input {
+flex: 1;
+min-width: 180px;
+}
 
-            margin-top: 20px;
+.ferramentas select {
+width: auto;
+min-width: 150px;
+}
 
-            font-weight: bold;
+.tabela {
+overflow-x: auto;
+}
 
-        }
+table {
+width: 100%;
+border-collapse: collapse;
+min-width: 750px;
+}
 
-    </style>
+th, td {
+padding: 14px 12px;
+border-bottom: 1px solid #e2e8f0;
+text-align: left;
+font-size: 14px;
+}
 
+th {
+background: #f8fafc;
+color: #475569;
+}
+
+.status {
+display: inline-block;
+padding: 6px 10px;
+border-radius: 20px;
+font-size: 12px;
+font-weight: bold;
+}
+
+.aprovado {
+background: #dcfce7;
+color: #15803d;
+}
+
+.reprovado {
+background: #fee2e2;
+color: #b91c1c;
+}
+
+.editar {
+background: #dbeafe;
+color: #1d4ed8;
+margin-right: 5px;
+}
+
+.excluir {
+background: #fee2e2;
+color: #dc2626;
+}
+
+.grafico-linha {
+display: flex;
+height: 25px;
+border-radius: 8px;
+overflow: hidden;
+background: #e2e8f0;
+margin: 18px 0;
+}
+
+.barra-aprovados {
+background: #16a34a;
+width: 0%;
+transition: width .3s;
+}
+
+.barra-reprovados {
+background: #dc2626;
+width: 0%;
+transition: width .3s;
+}
+
+.legenda {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+font-size: 13px;
+color: #64748b;
+}
+
+.ponto {
+display: inline-block;
+width: 10px;
+height: 10px;
+border-radius: 50%;
+margin-right: 5px;
+}
+
+.vazio {
+text-align: center;
+padding: 30px;
+color: #64748b;
+}
+
+#mensagem {
+margin-top: 15px;
+font-size: 14px;
+}
+
+footer {
+text-align: center;
+padding: 25px;
+color: #64748b;
+font-size: 13px;
+}
+
+@media(max-width: 600px) {
+header {
+padding: 20px;
+}
+
+main {
+margin-top: 25px;
+}
+
+.painel {
+padding: 18px;
+}
+
+.boas-vindas h2 {
+font-size: 22px;
+}
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+<div>
+<div class="logo">Edu<span>Control</span></div>
+<p>Sistema de Gestão Escolar</p>
+</div>
 
-    <h2>Controle de Notas</h2>
+<div>
+<strong>Área do Professor</strong>
+<p>Controle de desempenho dos alunos</p>
+</div>
+</header>
 
-    <input type="text" id="nome" placeholder="Nome do aluno">
+<main>
 
-    <input type="number" id="nota1" placeholder="Primeira nota">
+<section class="boas-vindas">
+<h2>Painel de Controle</h2>
+<p>Bem-vindo! Gerencie os alunos e acompanhe suas notas.</p>
+</section>
 
-    <input type="number" id="nota2" placeholder="Segunda nota">
+<!-- INDICADORES -->
 
-    <button type="button" onclick="calcularMedia()">
+<section class="cards">
 
-        Calcular média
+<div class="card">
+<p>Total de alunos</p>
+<h2 id="total">0</h2>
+</div>
 
-    </button>
+<div class="card">
+<p>Alunos aprovados</p>
+<h2 id="aprovados">0</h2>
+</div>
 
-    <div id="resultado"></div>
+<div class="card">
+<p>Alunos reprovados</p>
+<h2 id="reprovados">0</h2>
+</div>
+
+<div class="card">
+<p>Média geral da turma</p>
+<h2 id="mediaTurma">0,00</h2>
+</div>
+
+</section>
+
+<!-- CADASTRO -->
+
+<section class="painel">
+
+<h3 id="tituloFormulario">Cadastrar novo aluno</h3>
+
+<form id="formulario">
+
+<div class="formulario">
+
+<div class="campo">
+<label>Nome do aluno</label>
+<input type="text" id="nome"
+placeholder="Digite o nome" required>
+</div>
+
+<div class="campo">
+<label>Turma</label>
+<input type="text" id="turma"
+placeholder="Ex: 2º Ano A" required>
+</div>
+
+<div class="campo">
+<label>Primeira nota</label>
+<input type="number" id="nota1"
+min="0" max="10" step="0.1"
+placeholder="0 a 10" required>
+</div>
+
+<div class="campo">
+<label>Segunda nota</label>
+<input type="number" id="nota2"
+min="0" max="10" step="0.1"
+placeholder="0 a 10" required>
+</div>
+
+<div class="campo">
+<label>Terceira nota</label>
+<input type="number" id="nota3"
+min="0" max="10" step="0.1"
+placeholder="0 a 10" required>
+</div>
 
 </div>
 
+<div class="botoes">
+
+<button type="submit" class="adicionar"
+id="botaoSalvar">
+Cadastrar aluno
+</button>
+
+<button type="button" class="cancelar"
+id="botaoCancelar" hidden
+onclick="cancelarEdicao()">
+Cancelar edição
+</button>
+
+</div>
+
+</form>
+
+<p id="mensagem"></p>
+
+</section>
+
+<!-- DESEMPENHO -->
+
+<section class="painel">
+
+<h3>Desempenho da turma</h3>
+
+<p>Distribuição dos resultados dos alunos cadastrados:</p>
+
+<div class="grafico-linha">
+<div class="barra-aprovados" id="barraAprovados"></div>
+<div class="barra-reprovados" id="barraReprovados"></div>
+</div>
+
+<div class="legenda">
+<span>
+<span class="ponto" style="background:#16a34a"></span>
+Aprovados
+</span>
+
+<span>
+<span class="ponto" style="background:#dc2626"></span>
+Reprovados
+</span>
+</div>
+
+</section>
+
+<!-- LISTA DE ALUNOS -->
+
+<section class="painel">
+
+<h3>Alunos cadastrados</h3>
+
+<div class="ferramentas">
+
+<input type="search" id="pesquisa"
+placeholder="Pesquisar aluno ou turma...">
+
+<select id="filtro">
+<option value="todos">Todas as situações</option>
+<option value="Aprovado">Aprovados</option>
+<option value="Reprovado">Reprovados</option>
+</select>
+
+</div>
+
+<div class="tabela">
+
+<table>
+
+<thead>
+<tr>
+<th>Nome</th>
+<th>Turma</th>
+<th>Nota 1</th>
+<th>Nota 2</th>
+<th>Nota 3</th>
+<th>Média</th>
+<th>Situação</th>
+<th>Ações</th>
+</tr>
+</thead>
+
+<tbody id="lista"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+EduControl © 2026 - Sistema de Gestão Escolar
+</footer>
+
 <script>
 
-function calcularMedia() {
+// CARREGAR DADOS SALVOS
 
-    let nome = document.getElementById("nome").value;
+let alunos = [];
 
-    let nota1 = parseFloat(document.getElementById("nota1").value);
+try {
+alunos = JSON.parse(
+localStorage.getItem("eduControlAlunos")
+) || [];
+} catch (erro) {
+alunos = [];
+}
 
-    let nota2 = parseFloat(document.getElementById("nota2").value);
+let indiceEdicao = null;
 
-    let resultado = document.getElementById("resultado");
+// ELEMENTOS DO SITE
 
-    if (nome.trim() === "" ||
+const formulario = document.getElementById("formulario");
 
-        document.getElementById("nota1").value === "" ||
+const lista = document.getElementById("lista");
 
-        document.getElementById("nota2").value === "") {
+const mensagem = document.getElementById("mensagem");
 
-        resultado.innerHTML = "Preencha todos os campos!";
+const pesquisa = document.getElementById("pesquisa");
 
-        return;
+const filtro = document.getElementById("filtro");
 
-    }
+// SALVAR DADOS
 
-    if (nota1 < 0 || nota1 > 10 ||
+function salvarDados() {
+localStorage.setItem(
+"eduControlAlunos",
+JSON.stringify(alunos)
+);
+}
 
-        nota2 < 0 || nota2 > 10) {
+// CADASTRAR E EDITAR
 
-        resultado.innerHTML = "Digite notas de 0 a 10!";
+formulario.addEventListener("submit", function(event) {
 
-        return;
+event.preventDefault();
 
-    }
+let nome = document.getElementById("nome").value.trim();
 
-    let media = (nota1 + nota2) / 2;
+let turma = document.getElementById("turma").value.trim();
 
-    let situacao = "";
+let nota1 = Number(document.getElementById("nota1").value);
 
-    if (media >= 6) {
+let nota2 = Number(document.getElementById("nota2").value);
 
-        situacao = "Aprovado!";
+let nota3 = Number(document.getElementById("nota3").value);
 
-    } else {
+if (
+!nome || !turma ||
+![nota1, nota2, nota3].every(
+n => Number.isFinite(n) && n >= 0 && n <= 10
+)
+) {
+mostrarMensagem(
+"Preencha os campos corretamente. As notas devem ser de 0 a 10.",
+"red"
+);
+return;
+}
 
-        situacao = "Reprovado!";
+let media = (nota1 + nota2 + nota3) / 3;
 
-    }
+let situacao = media >= 6 ? "Aprovado" : "Reprovado";
 
-    resultado.innerHTML =
+let aluno = {
+nome,
+turma,
+nota1,
+nota2,
+nota3,
+media,
+situacao
+};
 
-        "Aluno: " + nome +
+if (indiceEdicao === null) {
 
-        "<br>Primeira nota: " + nota1 +
+alunos.push(aluno);
 
-        "<br>Segunda nota: " + nota2 +
+mostrarMensagem(
+"Aluno cadastrado com sucesso!",
+"green"
+);
 
-        "<br>Média: " + media.toFixed(2) +
+} else {
 
-        "<br>Situação: " + situacao;
+alunos[indiceEdicao] = aluno;
+
+mostrarMensagem(
+"Cadastro atualizado com sucesso!",
+"green"
+);
+
+cancelarEdicao();
+}
+
+salvarDados();
+
+formulario.reset();
+
+atualizarSistema();
+
+});
+
+// MENSAGENS
+
+function mostrarMensagem(texto, cor) {
+mensagem.textContent = texto;
+mensagem.style.color = cor;
+}
+
+// ATUALIZAR SISTEMA
+
+function atualizarSistema() {
+
+atualizarIndicadores();
+
+atualizarLista();
+
+atualizarGrafico();
 
 }
+
+// INDICADORES
+
+function atualizarIndicadores() {
+
+let total = alunos.length;
+
+let aprovados = alunos.filter(
+aluno => aluno.media >= 6
+).length;
+
+let reprovados = total - aprovados;
+
+let soma = alunos.reduce(
+(acumulado, aluno) =>
+acumulado + aluno.media, 0
+);
+
+let media = total > 0 ? soma / total : 0;
+
+document.getElementById("total").textContent = total;
+
+document.getElementById("aprovados").textContent = aprovados;
+
+document.getElementById("reprovados").textContent = reprovados;
+
+document.getElementById("mediaTurma").textContent =
+media.toFixed(2).replace(".", ",");
+}
+
+// LISTA DE ALUNOS
+
+function atualizarLista() {
+
+lista.innerHTML = "";
+
+let termo = pesquisa.value.toLowerCase().trim();
+
+let situacaoFiltro = filtro.value;
+
+let encontrados = alunos
+.map((aluno, indice) => ({ aluno, indice }))
+.filter(({ aluno }) => {
+
+let correspondePesquisa =
+aluno.nome.toLowerCase().includes(termo) ||
+aluno.turma.toLowerCase().includes(termo);
+
+let correspondeSituacao =
+situacaoFiltro === "todos" ||
+aluno.situacao === situacaoFiltro;
+
+return correspondePesquisa && correspondeSituacao;
+
+});
+
+if (encontrados.length === 0) {
+
+let linha = document.createElement("tr");
+
+let celula = document.createElement("td");
+
+celula.colSpan = 8;
+celula.className = "vazio";
+celula.textContent = "Nenhum aluno encontrado.";
+
+linha.appendChild(celula);
+lista.appendChild(linha);
+
+return;
+}
+
+encontrados.forEach(({ aluno, indice }) => {
+
+let linha = document.createElement("tr");
+
+let valores = [
+aluno.nome,
+aluno.turma,
+aluno.nota1.toFixed(1),
+aluno.nota2.toFixed(1),
+aluno.nota3.toFixed(1),
+aluno.media.toFixed(2)
+];
+
+valores.forEach(valor => {
+
+let celula = document.createElement("td");
+
+celula.textContent = valor;
+
+linha.appendChild(celula);
+
+});
+
+let celulaSituacao = document.createElement("td");
+
+let etiqueta = document.createElement("span");
+
+etiqueta.className = aluno.situacao === "Aprovado"
+? "status aprovado"
+: "status reprovado";
+
+etiqueta.textContent = aluno.situacao;
+
+celulaSituacao.appendChild(etiqueta);
+
+linha.appendChild(celulaSituacao);
+
+let celulaAcoes = document.createElement("td");
+
+let botaoEditar = document.createElement("button");
+
+botaoEditar.textContent = "Editar";
+botaoEditar.className = "editar";
+
+botaoEditar.onclick = () => editarAluno(indice);
+
+let botaoExcluir = document.createElement("button");
+
+botaoExcluir.textContent = "Excluir";
+botaoExcluir.className = "excluir";
+
+botaoExcluir.onclick = () => excluirAluno(indice);
+
+celulaAcoes.appendChild(botaoEditar);
+celulaAcoes.appendChild(botaoExcluir);
+
+linha.appendChild(celulaAcoes);
+
+lista.appendChild(linha);
+
+});
+
+}
+
+// EDITAR ALUNO
+
+function editarAluno(indice) {
+
+let aluno = alunos[indice];
+
+indiceEdicao = indice;
+
+document.getElementById("nome").value = aluno.nome;
+
+document.getElementById("turma").value = aluno.turma;
+
+document.getElementById("nota1").value = aluno.nota1;
+
+document.getElementById("nota2").value = aluno.nota2;
+
+document.getElementById("nota3").value = aluno.nota3;
+
+document.getElementById("tituloFormulario").textContent =
+"Editar cadastro do aluno";
+
+document.getElementById("botaoSalvar").textContent =
+"Salvar alterações";
+
+document.getElementById("botaoCancelar").hidden = false;
+
+document.getElementById("nome").focus();
+
+}
+
+// CANCELAR EDIÇÃO
+
+function cancelarEdicao() {
+
+indiceEdicao = null;
+
+formulario.reset();
+
+document.getElementById("tituloFormulario").textContent =
+"Cadastrar novo aluno";
+
+document.getElementById("botaoSalvar").textContent =
+"Cadastrar aluno";
+
+document.getElementById("botaoCancelar").hidden = true;
+
+}
+
+// EXCLUIR ALUNO
+
+function excluirAluno(indice) {
+
+if (!confirm("Deseja realmente excluir este aluno?")) {
+return;
+}
+
+alunos.splice(indice, 1);
+
+if (indiceEdicao === indice) {
+cancelarEdicao();
+} else if (indiceEdicao !== null && indice < indiceEdicao) {
+indiceEdicao--;
+}
+
+salvarDados();
+
+atualizarSistema();
+
+mostrarMensagem("Aluno excluído com sucesso!", "green");
+
+}
+
+// GRÁFICO DE DESEMPENHO
+
+function atualizarGrafico() {
+
+let total = alunos.length;
+
+let aprovados = alunos.filter(
+aluno => aluno.media >= 6
+).length;
+
+let reprovados = total - aprovados;
+
+let porcentagemAprovados =
+total > 0 ? (aprovados / total) * 100 : 0;
+
+let porcentagemReprovados =
+total > 0 ? (reprovados / total) * 100 : 0;
+
+document.getElementById("barraAprovados").style.width =
+porcentagemAprovados + "%";
+
+document.getElementById("barraReprovados").style.width =
+porcentagemReprovados + "%";
+
+}
+
+// PESQUISA E FILTRO
+
+pesquisa.addEventListener("input", atualizarLista);
+
+filtro.addEventListener("change", atualizarLista);
+
+// INICIALIZAÇÃO
+
+atualizarSistema();
 
 </script>
 
 </body>
-
 </html>
